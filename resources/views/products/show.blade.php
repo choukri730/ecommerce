@@ -3,53 +3,52 @@
 @section('title', $product->name)
 
 @section('content')
-    <a href="{{ route('products.index') }}" class="text-sm font-medium text-indigo-700 hover:underline">
-        Retour aux produits
-    </a>
+    <nav class="text-sm text-neutral-500" aria-label="Fil d'Ariane">
+        <a href="{{ route('home') }}" class="hover:text-black hover:underline">Accueil</a>
+        <span class="mx-1">/</span>
+        <a href="{{ route('products.index') }}" class="hover:text-black hover:underline">Produits</a>
+        @if ($product->category)
+            <span class="mx-1">/</span>
+            <a href="{{ route('categories.products', $product->category->id) }}" class="hover:text-black hover:underline">{{ $product->category->name }}</a>
+        @endif
+    </nav>
 
-    <article class="mt-4 grid gap-8 rounded-lg border border-slate-200 bg-white p-6 md:grid-cols-2">
+    <div class="mx-auto mt-8 max-w-xl text-center">
+        <h1 class="font-display text-3xl uppercase tracking-wide text-black">{{ $product->name }}</h1>
+        <p class="mt-3 text-2xl text-rose-700">{{ $product->price }} MAD</p>
 
-        {{-- Zone image (remplacée par la vraie photo plus tard) --}}
-        <div class="flex h-72 items-center justify-center rounded-lg bg-indigo-50 text-8xl font-bold text-indigo-300 md:h-full md:min-h-80">
-            {{ mb_strtoupper(mb_substr($product->name, 0, 1)) }}
-        </div>
+        <form action="{{ route('cart.add') }}" method="POST" class="mt-6 flex justify-center gap-2">
+            @csrf
+            <input type="hidden" name="product_id" value="{{ $product->id }}">
+            <input type="number" name="quantity" value="1" min="1" aria-label="Quantité"
+                   class="w-20 border border-neutral-300 px-3 py-3 text-center focus:border-black focus:outline-none">
+            <button type="submit"
+                    class="flex-1 bg-rose-700 px-6 py-3 font-cond text-sm uppercase tracking-wider text-white hover:bg-rose-800">
+                Ajouter au panier
+            </button>
+        </form>
+    </div>
 
-        <div class="flex flex-col">
-            @if ($product->category)
-                <a href="{{ route('categories.products', $product->category->id) }}"
-                   class="mb-3 w-fit rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600 hover:bg-slate-200">
-                    {{ $product->category->name }}
-                </a>
-            @endif
+    <div class="mx-auto mt-10 aspect-[4/3] max-w-3xl overflow-hidden bg-[#f7dfe2]">
+        @if (!empty($product->image))
+            <img src="{{ asset('images/products/' . $product->image) }}" alt="{{ $product->name }}" class="h-full w-full object-cover">
+        @else
+            <span class="flex h-full w-full items-center justify-center font-display text-9xl text-[#e3aab3]">
+                {{ mb_strtoupper(mb_substr($product->name, 0, 1)) }}
+            </span>
+        @endif
+    </div>
 
-            <h1 class="text-3xl font-bold text-slate-900">{{ $product->name }}</h1>
-
-            <p class="mt-4 text-3xl font-bold text-indigo-700">{{ $product->price }} MAD</p>
-
-            <p class="mt-6 max-w-prose leading-relaxed text-slate-600">{{ $product->description }}</p>
-
-            {{-- Ajouter au panier --}}
-            <form action="{{ route('cart.add') }}" method="POST" class="mt-8 flex gap-3">
+    <div class="mx-auto mt-8 max-w-xl text-center">
+        <p class="leading-relaxed text-neutral-600">{{ $product->description }}</p>
+        <div class="mt-8 flex items-center justify-center gap-6 text-sm text-neutral-500">
+            <a href="{{ route('products.edit', $product->id) }}" class="hover:text-black hover:underline">Modifier</a>
+            <form action="{{ route('products.destroy', $product->id) }}" method="POST"
+                  onsubmit="return confirm('Voulez-vous vraiment supprimer ce produit ?');">
                 @csrf
-                <input type="hidden" name="product_id" value="{{ $product->id }}">
-                <input type="number" name="quantity" value="1" min="1" aria-label="Quantité"
-                       class="w-20 rounded-md border border-slate-300 px-3 py-2.5 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600">
-                <button type="submit"
-                        class="flex-1 rounded-md bg-indigo-700 px-6 py-2.5 font-medium text-white hover:bg-indigo-800 sm:flex-none">
-                    Ajouter au panier
-                </button>
+                @method('DELETE')
+                <button type="submit" class="hover:text-red-600 hover:underline">Supprimer</button>
             </form>
-
-            {{-- Gestion --}}
-            <div class="mt-auto flex items-center gap-4 border-t border-slate-100 pt-6 text-sm">
-                <a href="{{ route('products.edit', $product->id) }}" class="font-medium text-slate-600 hover:underline">Modifier</a>
-                <form action="{{ route('products.destroy', $product->id) }}" method="POST"
-                      onsubmit="return confirm('Voulez-vous vraiment supprimer ce produit ?');">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="font-medium text-red-600 hover:underline">Supprimer</button>
-                </form>
-            </div>
         </div>
-    </article>
+    </div>
 @endsection

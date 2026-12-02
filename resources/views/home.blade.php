@@ -4,38 +4,38 @@
 
 @section('content')
 
-    {{-- Bannière --}}
-    <section class="rounded-xl bg-indigo-700 px-6 py-14 text-white sm:px-12 sm:py-20">
-        <h1 class="max-w-2xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-            Votre beauté, à portée de main.
-        </h1>
-        <p class="mt-4 max-w-xl text-lg text-indigo-100">
-            Fonds de teint, rouges à lèvres, palettes et soins : trouvez votre routine maquillage en dirhams et commandez en un clic.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-3">
-            <a href="{{ route('products.index') }}"
-               class="rounded-md bg-white px-6 py-3 font-medium text-indigo-700 hover:bg-indigo-50">
-                Découvrir le maquillage
-            </a>
-            <a href="{{ route('categories.index') }}"
-               class="rounded-md border border-indigo-300 px-6 py-3 font-medium text-white hover:bg-indigo-600">
-                Choisir par catégorie
-            </a>
+    {{-- Bannière : déposez une photo dans public/images/hero.jpg pour l'afficher --}}
+    @php $hasHero = file_exists(public_path('images/hero.jpg')); @endphp
+    <section class="grid overflow-hidden bg-[#f7dfe2] md:grid-cols-2">
+        <div class="flex flex-col justify-center px-8 py-14 sm:px-14 sm:py-20">
+            <h1 class="font-display text-4xl leading-tight text-black sm:text-5xl">
+                Lumière : révélez votre beauté éclatante
+            </h1>
+            <p class="mt-4 max-w-md text-neutral-700">
+                Fonds de teint, rouges à lèvres, palettes et soins, en dirhams et à portée de clic.
+            </p>
+            <div class="mt-8">
+                <a href="{{ route('products.index') }}"
+                   class="inline-block bg-rose-700 px-7 py-3 font-cond text-sm uppercase tracking-wider text-white hover:bg-rose-800">
+                    Découvrez nos nouveautés
+                </a>
+            </div>
         </div>
+        <div class="min-h-64 bg-[#f1c9cf] md:min-h-full"
+             @if ($hasHero) style="background-image:url('{{ asset('images/hero.jpg') }}');background-size:cover;background-position:center" @endif
+             role="img" aria-label="Maquillage"></div>
     </section>
 
     {{-- Catégories --}}
     @if ($categories->isNotEmpty())
-        <section class="mt-14">
-            <div class="mb-6 flex items-end justify-between">
-                <h2 class="text-xl font-bold text-slate-900">Catégories</h2>
-                <a href="{{ route('categories.index') }}" class="text-sm font-medium text-indigo-700 hover:underline">Tout voir</a>
-            </div>
-            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <section class="mt-16">
+            @include('partials.section-title', ['title' => 'Nos catégories'])
+            <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($categories as $category)
                     <a href="{{ route('categories.products', $category->id) }}"
-                       class="rounded-lg border border-slate-200 bg-white px-5 py-4 font-medium text-slate-900 hover:border-indigo-300 hover:text-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700">
-                        {{ $category->name }}
+                       class="flex h-40 flex-col items-center justify-center bg-[#f7dfe2] text-center hover:bg-[#f1c9cf] focus-visible:outline focus-visible:outline-2 focus-visible:outline-black">
+                        <span class="font-display text-2xl text-black">{{ $category->name }}</span>
+                        <span class="mt-3 border border-rose-600 px-4 py-1 font-cond text-xs uppercase tracking-wider text-rose-700">Voir</span>
                     </a>
                 @endforeach
             </div>
@@ -43,49 +43,14 @@
     @endif
 
     {{-- Nouveautés --}}
-    <section class="mt-14">
-        <div class="mb-6 flex items-end justify-between">
-            <h2 class="text-xl font-bold text-slate-900">Nouveautés</h2>
-            <a href="{{ route('products.index') }}" class="text-sm font-medium text-indigo-700 hover:underline">Tout voir</a>
-        </div>
-
+    <section class="mt-16">
+        @include('partials.section-title', ['title' => 'Nouveautés'])
         @if ($latestProducts->isEmpty())
-            <div class="rounded-lg border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
-                <p class="font-medium text-slate-900">Aucun produit pour le moment</p>
-                <a href="{{ route('products.create') }}" class="mt-3 inline-block text-sm font-medium text-indigo-700 hover:underline">
-                    Ajouter un produit
-                </a>
-            </div>
+            <p class="mt-8 text-center text-neutral-500">Aucun produit pour le moment.</p>
         @else
-            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($latestProducts as $product)
-                    <article class="flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white">
-                        <a href="{{ route('products.show', $product->id) }}"
-                           class="flex h-36 items-center justify-center bg-indigo-50 text-5xl font-bold text-indigo-300"
-                           aria-label="Voir {{ $product->name }}">
-                            {{ mb_strtoupper(mb_substr($product->name, 0, 1)) }}
-                        </a>
-                        <div class="flex flex-1 flex-col p-4">
-                            @if ($product->category)
-                                <span class="mb-2 w-fit rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
-                                    {{ $product->category->name }}
-                                </span>
-                            @endif
-                            <h3 class="font-semibold text-slate-900">
-                                <a href="{{ route('products.show', $product->id) }}" class="hover:text-indigo-700">{{ $product->name }}</a>
-                            </h3>
-                            <p class="mt-auto pt-3 text-lg font-bold text-slate-900">{{ $product->price }} MAD</p>
-                            <form action="{{ route('cart.add') }}" method="POST" class="mt-3">
-                                @csrf
-                                <input type="hidden" name="product_id" value="{{ $product->id }}">
-                                <input type="hidden" name="quantity" value="1">
-                                <button type="submit"
-                                        class="w-full rounded-md bg-indigo-700 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-800">
-                                    Ajouter au panier
-                                </button>
-                            </form>
-                        </div>
-                    </article>
+                    @include('partials.product-card', ['product' => $product])
                 @endforeach
             </div>
         @endif
