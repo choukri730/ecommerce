@@ -9,14 +9,14 @@
     <section class="grid overflow-hidden bg-[#f7dfe2] md:grid-cols-2">
         <div class="flex flex-col justify-center px-8 py-14 sm:px-14 sm:py-20">
             <h1 class="font-display text-4xl leading-tight text-black sm:text-5xl">
-                Lumière : révélez votre beauté éclatante
+                ZC Beauty : révélez votre beauté éclatante
             </h1>
             <p class="mt-4 max-w-md text-neutral-700">
                 Fonds de teint, rouges à lèvres, palettes et soins, en dirhams et à portée de clic.
             </p>
             <div class="mt-8">
                 <a href="{{ route('products.index') }}"
-                   class="inline-block bg-rose-700 px-7 py-3 font-cond text-sm uppercase tracking-wider text-white hover:bg-rose-800">
+                   class="inline-block bg-neutral-900 px-7 py-3 font-cond text-sm uppercase tracking-wider text-white hover:bg-black">
                     Découvrez nos nouveautés
                 </a>
             </div>
@@ -30,13 +30,9 @@
     @if ($categories->isNotEmpty())
         <section class="mt-16">
             @include('partials.section-title', ['title' => 'Nos catégories'])
-            <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($categories as $category)
-                    <a href="{{ route('categories.products', $category->id) }}"
-                       class="flex h-40 flex-col items-center justify-center bg-[#f7dfe2] text-center hover:bg-[#f1c9cf] focus-visible:outline focus-visible:outline-2 focus-visible:outline-black">
-                        <span class="font-display text-2xl text-black">{{ $category->name }}</span>
-                        <span class="mt-3 border border-rose-600 px-4 py-1 font-cond text-xs uppercase tracking-wider text-rose-700">Voir</span>
-                    </a>
+                    @include('partials.category-card', ['category' => $category])
                 @endforeach
             </div>
         </section>

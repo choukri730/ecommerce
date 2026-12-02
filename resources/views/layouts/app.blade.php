@@ -1,4 +1,4 @@
-@php $brand = 'Lumière'; @endphp
+@php $brand = 'ZC Beauty'; @endphp
 <!DOCTYPE html>
 <html lang="fr">
 <head>
