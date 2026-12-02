@@ -1,31 +1,25 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
-use App\Http\Controllers\CartController;
+use Illuminate\Support\Facades\Route;
 
-// ... les routes li kaynin déjà (/ w test/...) tbqa kif ma hiya ...
+// Accueil (temporaire : redirige vers les produits, on fera une vraie page après)
+Route::get('/', fn () => redirect()->route('products.index'))->name('home');
 
 // Catégories
 Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
 Route::get('/categories/create', [CategoryController::class, 'create'])->name('categories.create');
 Route::post('/categories', [CategoryController::class, 'store'])->name('categories.store');
 Route::get('/categories/{category}/products', [ProductController::class, 'byCategory'])->name('categories.products');
-// Produits
-Route::get('/products', [ProductController::class, 'index'])->name('products.index');
-Route::get('/products/create', [ProductController::class, 'create'])->name('products.create');
-Route::post('/products', [ProductController::class, 'store'])->name('products.store');
+
+// Produits (index, create, store, show, edit, update, destroy)
+Route::resource('products', ProductController::class);
+
 // Panier
 Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
 Route::post('/cart/add', [CartController::class, 'add'])->name('cart.add');
-Route::put('/cart/{id}', [CartController::class, 'update'])->name('cart.update');
 Route::delete('/cart/clear', [CartController::class, 'clear'])->name('cart.clear');
+Route::put('/cart/{id}', [CartController::class, 'update'])->name('cart.update');
 Route::delete('/cart/{id}', [CartController::class, 'remove'])->name('cart.remove');
-Route::resource('products', ProductController::class);
-Route::resource('products', ProductController::class)->except(['show', 'edit', 'update', 'destroy']);
-Route::get('categories/{category}/products', [ProductController::class, 'byCategory'])->name('categories.products');
-Route::resource('products', ProductController::class)->parameters([
-    'products' => 'product:name'
-]);
-Route::resource('products', ProductController::class);
