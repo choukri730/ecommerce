@@ -1,32 +1,43 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Ajouter une catégorie</title>
-</head>
-<body>
-    <h1>Ajouter une catégorie</h1>
+@extends('layouts.app')
 
-    <form action="{{ route('categories.store') }}" method="POST">
-        @csrf
+@section('title', 'Ajouter une catégorie')
 
-        <label for="name">Nom de la catégorie :</label>
-        <input type="text" id="name" name="name" value="{{ old('name') }}">
-        @error('name')
-            <p style="color: red;">{{ $message }}</p>
-        @enderror
+@section('content')
+    <div class="mx-auto max-w-xl">
+        <a href="{{ route('categories.index') }}" class="text-sm font-medium text-indigo-700 hover:underline">
+            Retour aux catégories
+        </a>
 
-        <br><br>
+        <h1 class="mt-4 text-2xl font-bold text-slate-900">Ajouter une catégorie</h1>
 
-        <label for="description">Description :</label><br>
-        <textarea id="description" name="description" rows="4" cols="40">{{ old('description') }}</textarea>
-        @error('description')
-            <p style="color: red;">{{ $message }}</p>
-        @enderror
+        <form action="{{ route('categories.store') }}" method="POST"
+              class="mt-6 space-y-5 rounded-lg border border-slate-200 bg-white p-6">
+            @csrf
 
-        <br><br>
+            <div>
+                <label for="name" class="text-sm font-medium text-slate-700">Nom de la catégorie</label>
+                <input type="text" id="name" name="name" value="{{ old('name') }}"
+                       class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600">
+                @error('name')
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
 
-        <button type="submit">Ajouter</button>
-    </form>
-</body>
-</html>
+            <div>
+                <label for="description" class="text-sm font-medium text-slate-700">Description</label>
+                <textarea id="description" name="description" rows="4"
+                          class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600">{{ old('description') }}</textarea>
+                @error('description')
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="flex items-center gap-3 pt-2">
+                <button type="submit" class="rounded-md bg-indigo-700 px-5 py-2.5 text-sm font-medium text-white hover:bg-indigo-800">
+                    Ajouter la catégorie
+                </button>
+                <a href="{{ route('categories.index') }}" class="text-sm font-medium text-slate-600 hover:underline">Annuler</a>
+            </div>
+        </form>
+    </div>
+@endsection
