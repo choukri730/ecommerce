@@ -9,11 +9,11 @@ class Product extends Model
 {
     use HasFactory;
 
-    // 👇 AJOUTE (OU VÉRIFIE) CETTE LIGNE 👇
     protected $fillable = [
         'name',
         'description',
         'price',
+        'image',
         'category_id',
     ];
 

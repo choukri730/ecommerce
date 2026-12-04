@@ -4,39 +4,32 @@
 
 @section('content')
     <div class="mx-auto max-w-xl">
-        <a href="{{ route('categories.index') }}" class="text-sm font-medium text-indigo-700 hover:underline">
-            Retour aux catégories
-        </a>
+        <a href="{{ route('categories.index') }}" class="text-sm text-neutral-500 hover:text-black hover:underline">Retour aux catégories</a>
 
-        <h1 class="mt-4 text-2xl font-bold text-slate-900">Ajouter une catégorie</h1>
+        <h1 class="mt-4 font-display text-3xl text-black">Ajouter une catégorie</h1>
 
-        <form action="{{ route('categories.store') }}" method="POST"
-              class="mt-6 space-y-5 rounded-lg border border-slate-200 bg-white p-6">
+        <form action="{{ route('categories.store') }}" method="POST" class="mt-6 space-y-5 border border-neutral-200 p-6">
             @csrf
 
             <div>
-                <label for="name" class="text-sm font-medium text-slate-700">Nom de la catégorie</label>
+                <label for="name" class="font-cond text-xs uppercase tracking-wide text-neutral-600">Nom de la catégorie</label>
                 <input type="text" id="name" name="name" value="{{ old('name') }}"
-                       class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600">
-                @error('name')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
+                       class="mt-1 block w-full border border-neutral-300 px-3 py-2 text-sm focus:border-black focus:outline-none">
+                @error('name') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
             </div>
 
             <div>
-                <label for="description" class="text-sm font-medium text-slate-700">Description</label>
+                <label for="description" class="font-cond text-xs uppercase tracking-wide text-neutral-600">Description</label>
                 <textarea id="description" name="description" rows="4"
-                          class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600">{{ old('description') }}</textarea>
-                @error('description')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
+                          class="mt-1 block w-full border border-neutral-300 px-3 py-2 text-sm focus:border-black focus:outline-none">{{ old('description') }}</textarea>
+                @error('description') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
             </div>
 
-            <div class="flex items-center gap-3 pt-2">
-                <button type="submit" class="rounded-md bg-indigo-700 px-5 py-2.5 text-sm font-medium text-white hover:bg-indigo-800">
+            <div class="flex items-center gap-4 pt-2">
+                <button type="submit" class="bg-neutral-900 px-6 py-3 font-cond text-sm uppercase tracking-wider text-white hover:bg-black">
                     Ajouter la catégorie
                 </button>
-                <a href="{{ route('categories.index') }}" class="text-sm font-medium text-slate-600 hover:underline">Annuler</a>
+                <a href="{{ route('categories.index') }}" class="text-sm text-neutral-600 hover:underline">Annuler</a>
             </div>
         </form>
     </div>
