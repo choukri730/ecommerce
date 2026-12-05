@@ -15,7 +15,7 @@
 
     <div class="mx-auto mt-8 max-w-xl text-center">
         <h1 class="font-display text-3xl uppercase tracking-wide text-black">{{ $product->name }}</h1>
-        <p class="mt-3 text-2xl text-rose-700">{{ $product->price }} MAD</p>
+        <p class="mt-3 text-2xl text-neutral-900">{{ $product->price }} MAD</p>
 
         <form action="{{ route('cart.add') }}" method="POST" class="mt-6 flex justify-center gap-2">
             @csrf
@@ -23,7 +23,7 @@
             <input type="number" name="quantity" value="1" min="1" aria-label="Quantité"
                    class="w-20 border border-neutral-300 px-3 py-3 text-center focus:border-black focus:outline-none">
             <button type="submit"
-                    class="flex-1 bg-rose-700 px-6 py-3 font-cond text-sm uppercase tracking-wider text-white hover:bg-rose-800">
+                    class="flex-1 bg-neutral-900 px-6 py-3 font-cond text-sm uppercase tracking-wider text-white hover:bg-black">
                 Ajouter au panier
             </button>
         </form>
@@ -41,6 +41,7 @@
 
     <div class="mx-auto mt-8 max-w-xl text-center">
         <p class="leading-relaxed text-neutral-600">{{ $product->description }}</p>
+        @if (auth()->user()?->is_admin)
         <div class="mt-8 flex items-center justify-center gap-6 text-sm text-neutral-500">
             <a href="{{ route('products.edit', $product->id) }}" class="hover:text-black hover:underline">Modifier</a>
             <form action="{{ route('products.destroy', $product->id) }}" method="POST"
@@ -50,5 +51,6 @@
                 <button type="submit" class="hover:text-red-600 hover:underline">Supprimer</button>
             </form>
         </div>
+        @endif
     </div>
 @endsection

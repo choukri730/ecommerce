@@ -1,21 +1,42 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
+use App\Http\Middleware\EnsureIsAdmin;
+use App\Models\Category;
+use App\Models\Product;
 use Illuminate\Support\Facades\Route;
 
-// Accueil (temporaire : redirige vers les produits, on fera une vraie page après)
-Route::get('/', fn () => redirect()->route('products.index'))->name('home');
+// Accueil
+Route::get('/', function () {
+    return view('home', [
+        'categories' => Category::orderBy('name')->take(6)->get(),
+        'latestProducts' => Product::with('category')->latest()->take(8)->get(),
+    ]);
+})->name('home');
 
-// Catégories
+// Authentification
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login']);
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register']);
+});
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+
+// Administration (réservé à l'administrateur)
+Route::middleware(['auth', EnsureIsAdmin::class])->group(function () {
+    Route::get('/categories/create', [CategoryController::class, 'create'])->name('categories.create');
+    Route::post('/categories', [CategoryController::class, 'store'])->name('categories.store');
+    Route::resource('products', ProductController::class)->except(['index', 'show']);
+});
+
+// Catalogue (public)
 Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
-Route::get('/categories/create', [CategoryController::class, 'create'])->name('categories.create');
-Route::post('/categories', [CategoryController::class, 'store'])->name('categories.store');
 Route::get('/categories/{category}/products', [ProductController::class, 'byCategory'])->name('categories.products');
-
-// Produits (index, create, store, show, edit, update, destroy)
-Route::resource('products', ProductController::class);
+Route::resource('products', ProductController::class)->only(['index', 'show']);
 
 // Panier
 Route::get('/cart', [CartController::class, 'index'])->name('cart.index');

@@ -6,12 +6,14 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up(): void
-    {
+   public function up(): void
+{
+    if (! Schema::hasColumn('products', 'image')) {
         Schema::table('products', function (Blueprint $table) {
             $table->string('image')->nullable()->after('price');
         });
     }
+}
 
     public function down(): void
     {

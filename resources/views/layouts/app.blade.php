@@ -7,7 +7,8 @@
     <title>@yield('title', 'Boutique') | {{ $brand }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Roboto+Condensed:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Roboto+Condensed:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Roboto+Condensed:wght@400;500;700&display=swap"></noscript>
     <style>
         .font-display { font-family: 'Playfair Display', Georgia, serif; }
         .font-cond { font-family: 'Roboto Condensed', 'Arial Narrow', sans-serif; }
@@ -24,9 +25,21 @@
     {{-- En-tête --}}
     <header class="border-b border-neutral-200">
         <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-5">
-            <a href="{{ route('home') }}" class="w-24 font-cond text-xs uppercase tracking-wide text-neutral-600 hover:text-black">Accueil</a>
+            <div class="flex-1"><a href="{{ route('home') }}" class="font-cond text-xs uppercase tracking-wide text-neutral-600 hover:text-black">Accueil</a></div>
             <a href="{{ route('home') }}" class="font-display text-3xl uppercase tracking-[0.2em] text-black sm:text-4xl">{{ $brand }}</a>
-            <a href="{{ route('cart.index') }}" class="w-24 text-right font-cond text-xs uppercase tracking-wide text-rose-700 hover:underline">Panier</a>
+            <div class="flex flex-1 items-center justify-end gap-3 font-cond text-xs uppercase tracking-wide sm:gap-4">
+                @auth
+                    <span class="hidden text-neutral-500 sm:inline">{{ auth()->user()->name }}</span>
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit" class="text-neutral-600 hover:text-black hover:underline">Déconnexion</button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="text-neutral-600 hover:text-black hover:underline">Connexion</a>
+                    <a href="{{ route('register') }}" class="hidden text-neutral-600 hover:text-black hover:underline sm:inline">Créer un compte</a>
+                @endauth
+                <a href="{{ route('cart.index') }}" class="text-neutral-900 hover:underline">Panier</a>
+            </div>
         </div>
         <nav class="border-t border-[#ddd8b0]">
             <ul class="mx-auto flex max-w-6xl items-center justify-center gap-8 px-4 py-3 font-cond text-sm uppercase tracking-wide">
@@ -70,6 +83,7 @@
                     <li><a href="{{ route('cart.index') }}" class="hover:text-white">Mon panier</a></li>
                 </ul>
             </div>
+            @if (auth()->user()?->is_admin)
             <div>
                 <p class="font-cond text-sm uppercase tracking-wide text-white">Gestion</p>
                 <ul class="mt-3 space-y-2 text-sm">
@@ -77,6 +91,7 @@
                     <li><a href="{{ route('categories.create') }}" class="hover:text-white">Ajouter une catégorie</a></li>
                 </ul>
             </div>
+            @endif
         </div>
         <div class="border-t border-neutral-800 py-4 text-center text-xs text-neutral-500">
             &copy; {{ date('Y') }} {{ $brand }}. Tous droits réservés.

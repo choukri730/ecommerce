@@ -14,7 +14,7 @@
         @if ($product->category)
             <p class="font-cond text-xs tracking-wide text-neutral-500">{{ $product->category->name }}</p>
         @endif
-        <h3 class="mt-1 font-cond text-sm font-medium uppercase tracking-wide text-rose-700">
+        <h3 class="mt-1 font-cond text-sm font-medium uppercase tracking-wide text-neutral-900">
             <a href="{{ route('products.show', $product->id) }}" class="hover:underline">{{ $product->name }}</a>
         </h3>
         <p class="mt-1 text-neutral-800">{{ $product->price }} MAD</p>
@@ -24,12 +24,12 @@
             <input type="hidden" name="product_id" value="{{ $product->id }}">
             <input type="hidden" name="quantity" value="1">
             <button type="submit"
-                    class="w-full bg-rose-700 px-3 py-2.5 font-cond text-xs uppercase tracking-wider text-white hover:bg-rose-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">
+                    class="w-full bg-neutral-900 px-3 py-2.5 font-cond text-xs uppercase tracking-wider text-white hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">
                 Ajouter au panier
             </button>
         </form>
 
-        @if ($admin ?? false)
+        @if (($admin ?? false) && auth()->user()?->is_admin)
             <div class="mt-3 flex w-full items-center justify-center gap-4 text-xs text-neutral-500">
                 <a href="{{ route('products.edit', $product->id) }}" class="hover:text-black hover:underline">Modifier</a>
                 <form action="{{ route('products.destroy', $product->id) }}" method="POST"
