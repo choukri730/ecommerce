@@ -16,7 +16,7 @@
                 <p class="font-display text-xl text-black">Votre panier est vide</p>
                 <p class="mt-1 text-sm text-neutral-500">Ajoutez des produits pour commencer votre commande.</p>
                 <a href="{{ route('products.index') }}"
-                   class="mt-6 inline-block bg-rose-700 px-6 py-3 font-cond text-sm uppercase tracking-wider text-white hover:bg-rose-800">
+                   class="mt-6 inline-block bg-neutral-900 px-6 py-3 font-cond text-sm uppercase tracking-wider text-white hover:bg-black">
                     Voir les produits
                 </a>
             </div>
@@ -34,7 +34,7 @@
 
                         <div class="flex flex-1 flex-col justify-between sm:flex-row">
                             <div>
-                                <p class="font-cond text-sm font-medium uppercase tracking-wide text-rose-700">{{ $item->product->name }}</p>
+                                <p class="font-cond text-sm font-medium uppercase tracking-wide text-neutral-900">{{ $item->product->name }}</p>
                                 <p class="mt-1 text-sm text-neutral-500">{{ $item->product->price }} MAD l'unité</p>
 
                                 <form action="{{ route('cart.update', $item->id) }}" method="POST" class="mt-3 flex items-center gap-2">
@@ -47,7 +47,7 @@
                             </div>
 
                             <div class="mt-3 flex items-end justify-between gap-6 sm:mt-0 sm:flex-col">
-                                <p class="font-medium text-rose-700">{{ $item->getSubtotal() }} MAD</p>
+                                <p class="font-medium text-neutral-900">{{ $item->getSubtotal() }} MAD</p>
                                 <form action="{{ route('cart.remove', $item->id) }}" method="POST">
                                     @csrf
                                     @method('DELETE')
@@ -64,16 +64,21 @@
                 <span class="font-semibold text-black">{{ $total }} MAD</span>
             </div>
 
-            <div class="mt-8 grid gap-3 sm:grid-cols-2">
+            <a href="{{ route('checkout') }}"
+               class="mt-8 block bg-neutral-900 px-6 py-3.5 text-center font-cond text-sm uppercase tracking-wider text-white hover:bg-black">
+                Valider la commande
+            </a>
+
+            <div class="mt-3 grid gap-3 sm:grid-cols-2">
                 <a href="{{ route('products.index') }}"
-                   class="bg-rose-700 px-6 py-3 text-center font-cond text-sm uppercase tracking-wider text-white hover:bg-rose-800">
+                   class="border border-neutral-900 px-6 py-3 text-center font-cond text-sm uppercase tracking-wider text-neutral-900 hover:bg-neutral-100">
                     Continuer mes achats
                 </a>
                 <form action="{{ route('cart.clear') }}" method="POST">
                     @csrf
                     @method('DELETE')
                     <button type="submit"
-                            class="w-full border border-rose-600 px-6 py-3 font-cond text-sm uppercase tracking-wider text-rose-700 hover:bg-neutral-100">
+                            class="w-full border border-neutral-900 px-6 py-3 font-cond text-sm uppercase tracking-wider text-neutral-900 hover:bg-neutral-100">
                         Vider le panier
                     </button>
                 </form>

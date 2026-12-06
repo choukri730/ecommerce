@@ -4,17 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Models\Cart;
 use App\Models\Product;
-use App\Models\User;
 use Illuminate\Http\Request;
 
 class CartController extends Controller
 {
-    // Récupérer le panier de l'utilisateur (le premier user, sans authentification)
+    // Récupérer le panier de l'utilisateur connecté (créé s'il n'existe pas)
     private function currentCart(): Cart
     {
-        $user = User::firstOrFail();
-
-        return Cart::firstOrCreate(['user_id' => $user->id]);
+        return Cart::firstOrCreate(['user_id' => auth()->id()]);
     }
 
     // Afficher le panier

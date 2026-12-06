@@ -7,8 +7,7 @@
     <title>@yield('title', 'Boutique') | {{ $brand }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Roboto+Condensed:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Roboto+Condensed:wght@400;500;700&display=swap"></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Roboto+Condensed:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
         .font-display { font-family: 'Playfair Display', Georgia, serif; }
         .font-cond { font-family: 'Roboto Condensed', 'Arial Narrow', sans-serif; }
@@ -42,10 +41,16 @@
             </div>
         </div>
         <nav class="border-t border-[#ddd8b0]">
-            <ul class="mx-auto flex max-w-6xl items-center justify-center gap-8 px-4 py-3 font-cond text-sm uppercase tracking-wide">
+            <ul class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-2 px-4 py-3 font-cond text-sm uppercase tracking-wide">
                 <li><a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'text-black underline underline-offset-8' : 'text-neutral-600 hover:text-black' }}">Accueil</a></li>
                 <li><a href="{{ route('products.index') }}" class="{{ request()->routeIs('products.*') ? 'text-black underline underline-offset-8' : 'text-neutral-600 hover:text-black' }}">Produits</a></li>
                 <li><a href="{{ route('categories.index') }}" class="{{ request()->routeIs('categories.*') ? 'text-black underline underline-offset-8' : 'text-neutral-600 hover:text-black' }}">Catégories</a></li>
+                @auth
+                    <li><a href="{{ route('orders.index') }}" class="{{ request()->routeIs('orders.*') ? 'text-black underline underline-offset-8' : 'text-neutral-600 hover:text-black' }}">Mes commandes</a></li>
+                @endauth
+                @if (auth()->user()?->is_admin)
+                    <li><a href="{{ route('admin.orders.index') }}" class="{{ request()->routeIs('admin.*') ? 'text-black underline underline-offset-8' : 'text-neutral-600 hover:text-black' }}">Commandes clients</a></li>
+                @endif
             </ul>
         </nav>
     </header>
@@ -89,6 +94,7 @@
                 <ul class="mt-3 space-y-2 text-sm">
                     <li><a href="{{ route('products.create') }}" class="hover:text-white">Ajouter un produit</a></li>
                     <li><a href="{{ route('categories.create') }}" class="hover:text-white">Ajouter une catégorie</a></li>
+                    <li><a href="{{ route('admin.orders.index') }}" class="hover:text-white">Commandes clients</a></li>
                 </ul>
             </div>
             @endif
