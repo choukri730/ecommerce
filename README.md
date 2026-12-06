@@ -1,58 +1,125 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# ZC Beauty : boutique e-commerce de maquillage
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Application web e-commerce développée avec **Laravel** : catalogue de produits de maquillage, panier, validation de commande et espace d'administration.
 
-## About Laravel
+> Projet réalisé par **[Votre nom]** dans le cadre de **[nom du module / de la formation]**, encadré par **[nom du professeur]**.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fonctionnalités
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Côté client
+- Page d'accueil avec bannière, catégories et nouveautés
+- Catalogue de produits avec photos, prix en dirhams (MAD) et catégories
+- Page détail d'un produit
+- Inscription, connexion et déconnexion
+- Panier personnel (ajout, modification de quantité, suppression, vidage)
+- Validation de commande avec adresse de livraison (paiement à la livraison)
+- Historique « Mes commandes » avec le statut de chaque commande
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Côté administrateur
+- Ajout, modification et suppression de produits (avec envoi de photo)
+- Ajout de catégories
+- Liste de toutes les commandes clients et changement de statut
+  (en attente, en préparation, expédiée, livrée, annulée)
+- Accès protégé : un client ne peut pas accéder aux pages d'administration (erreur 403)
 
-## Learning Laravel
+## Technologies
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+| Domaine | Outils |
+|---|---|
+| Back-end | PHP 8.4, Laravel 13 |
+| Base de données | MySQL |
+| Front-end | Blade, Tailwind CSS 4, Vite |
+| Versionnement | Git et GitHub |
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Installation
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Prérequis : PHP 8.4, Composer, Node.js, MySQL.
 
 ```bash
-composer require laravel/boost --dev
+# 1. Récupérer le projet
+git clone https://github.com/choukri730/ecommerce.git
+cd ecommerce
 
-php artisan boost:install
+# 2. Installer les dépendances
+composer install
+npm install
+
+# 3. Configurer l'environnement
+cp .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Dans le fichier `.env`, renseigner la base de données MySQL (créer d'abord une base vide) :
 
-## Contributing
+```
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=shoppingDB
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+# 4. Créer les tables et charger les données de démonstration
+php artisan migrate
+php artisan db:seed --class=MakeupSeeder
+php artisan db:seed --class=AdminSeeder
 
-## Code of Conduct
+# 5. Lancer l'application (deux terminaux)
+php artisan serve
+npm run dev
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+L'application est alors disponible sur http://localhost:8000.
 
-## Security Vulnerabilities
+## Compte de démonstration
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| Rôle | Email | Mot de passe |
+|---|---|---|
+| Administrateur | `admin@zcbeauty.test` | `admin1234` |
 
-## License
+Les clients peuvent créer leur propre compte depuis la page « Créer un compte ».
+Ces identifiants servent uniquement à la démonstration.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Structure du projet
+
+```
+app/Http/Controllers/   AuthController, ProductController, CategoryController,
+                        CartController, OrderController
+app/Http/Middleware/    EnsureIsAdmin (protection des pages d'administration)
+app/Models/             User, Product, Category, Cart, CartItem, Order, OrderItem
+database/migrations/    structure de la base de données
+database/seeders/       MakeupSeeder (catalogue), AdminSeeder (compte admin)
+resources/views/        pages Blade (layouts, partials, products, cart, orders, admin)
+routes/web.php          toutes les routes de l'application
+public/images/          photos des produits et des catégories
+```
+
+## Captures d'écran
+
+| Accueil | Produits |
+|---|---|
+| ![Accueil](docs/screenshots/accueil.png) | ![Produits](docs/screenshots/produits.png) |
+
+| Catégories | Panier |
+|---|---|
+| ![Catégories](docs/screenshots/categories.png) | ![Panier](docs/screenshots/panier.png) |
+
+| Validation de la commande | Gestion des commandes (admin) |
+|---|---|
+| ![Commande](docs/screenshots/commande.png) | ![Admin](docs/screenshots/admin-commandes.png) |
+
+## Évolution de l'interface
+
+Le projet est parti d'une API Laravel avec des pages HTML sans mise en forme (tableaux simples, aucune navigation commune).
+Il a ensuite été repris étape par étape :
+
+1. Création d'un layout commun (barre de navigation et pied de page)
+2. Refonte des pages produits, catégories et panier avec Tailwind CSS
+3. Création de la page d'accueil et de l'identité visuelle de la boutique
+4. Ajout des photos des produits et de l'envoi de photo dans les formulaires
+5. Authentification et rôle administrateur
+6. Panier par utilisateur, validation de commande et suivi des commandes
+
+L'historique des modifications est visible dans les commits du dépôt.
