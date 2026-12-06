@@ -2,7 +2,7 @@
 
 Application web e-commerce développée avec **Laravel** : catalogue de produits de maquillage, panier, validation de commande et espace d'administration.
 
-> Projet réalisé par **[Votre nom]** dans le cadre de **[nom du module / de la formation]**, encadré par **[nom du professeur]**.
+> Projet réalisé par **Zineb Choukri** dans le cadre de **Full Stack** , encadré par **Pr.Kouissi Mohammed**.
 
 ## Fonctionnalités
 

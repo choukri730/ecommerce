@@ -49,7 +49,8 @@
                     <li><a href="{{ route('orders.index') }}" class="{{ request()->routeIs('orders.*') ? 'text-black underline underline-offset-8' : 'text-neutral-600 hover:text-black' }}">Mes commandes</a></li>
                 @endauth
                 @if (auth()->user()?->is_admin)
-                    <li><a href="{{ route('admin.orders.index') }}" class="{{ request()->routeIs('admin.*') ? 'text-black underline underline-offset-8' : 'text-neutral-600 hover:text-black' }}">Commandes clients</a></li>
+                    <li><a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'text-black underline underline-offset-8' : 'text-neutral-600 hover:text-black' }}">Tableau de bord</a></li>
+                    <li><a href="{{ route('admin.orders.index') }}" class="{{ request()->routeIs('admin.orders.*') ? 'text-black underline underline-offset-8' : 'text-neutral-600 hover:text-black' }}">Commandes clients</a></li>
                 @endif
             </ul>
         </nav>
@@ -94,6 +95,7 @@
                 <ul class="mt-3 space-y-2 text-sm">
                     <li><a href="{{ route('products.create') }}" class="hover:text-white">Ajouter un produit</a></li>
                     <li><a href="{{ route('categories.create') }}" class="hover:text-white">Ajouter une catégorie</a></li>
+                    <li><a href="{{ route('admin.dashboard') }}" class="hover:text-white">Tableau de bord</a></li>
                     <li><a href="{{ route('admin.orders.index') }}" class="hover:text-white">Commandes clients</a></li>
                 </ul>
             </div>
