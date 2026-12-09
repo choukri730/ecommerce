@@ -73,15 +73,6 @@ npm run dev
 
 L'application est alors disponible sur http://localhost:8000.
 
-## Compte de démonstration
-
-| Rôle | Email | Mot de passe |
-|---|---|---|
-| Administrateur | `admin@zcbeauty.test` | `admin1234` |
-
-Les clients peuvent créer leur propre compte depuis la page « Créer un compte ».
-Ces identifiants servent uniquement à la démonstration.
-
 ## Structure du projet
 
 ```
@@ -109,6 +100,10 @@ public/images/          photos des produits et des catégories
 | Validation de la commande | Gestion des commandes (admin) |
 |---|---|
 | ![Commande](docs/screenshots/commande.png) | ![Admin](docs/screenshots/admin-commandes.png) |
+
+| Tableau de bord (admin) | Sécurité (accès refusé à un client) |
+|---|---|
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Accès refusé](docs/screenshots/securite-403.png) |
 
 ## Évolution de l'interface
 
